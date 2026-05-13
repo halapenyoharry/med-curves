@@ -1,12 +1,14 @@
-# BORROWED — Collection
+# Project lineage
 
-`index.html` and `meds.json` are mirrored into:
+This project was originally developed inside the Collection gallery at
+`~/Projects/collection/experiences/med-curves/` and was extracted to its own
+repository on 2026-04-18.
 
-  `~/Projects/collection/experiences/med-curves/`
+The Collection briefly mirrored a copy of the file alongside its other
+experiences. As of 2026-05-13 the Collection migrated to a "link-out" model:
+its gallery card now points at the published page for this repo (e.g.
+GitHub Pages), and `experiences/med-curves/` no longer exists. There is no
+longer a second copy to keep in sync.
 
-Borrowed: 2026-04-18 — initial copy.
-Resynced: 2026-05-13 — generic defaults, JSON med list, renamed to `index.html`.
-
-Purpose: hosted in the Collection gallery as the "MedCurvez" card. The Collection
-copy is currently byte-identical to this one. If they diverge in the future,
-this note should record what changed and why.
+This file is kept only as a historical pointer; the canonical source has
+always been here.
