@@ -1,9 +1,9 @@
 {
-  "_comment": "Default medication set for med-curves. Edit this file to model your own regimen. Half-lives are in hours. ka and ke are computed at load time as ln(2)/halfLifeAbsH and ln(2)/halfLifeElimH. For bimodal ER drugs, use halfLifeAbs1H/halfLifeElim1H + halfLifeAbs2H/halfLifeElim2H + delay2 (hours) + ratio [first, second]. Optional flags: isBet (creates an acid window), acidSens+acidLoss (degraded by acid), acidBen+acidBoost (boosted by acid), ssFloor (steady-state plateau), accum (weekly accumulation factor).",
+  "_comment": "Example medication set for MedCurvez. Common OTC medications and supplements chosen to demonstrate different pharmacokinetic curve shapes. Edit via the UI or replace this file.",
   "meds": [
     {
       "id": "glp1",
-      "name": "Semaglutide 1mg",
+      "name": "Semaglutide 0.5mg (demo)",
       "color": "#ff6b35",
       "on": true,
       "time": "08:00",
@@ -15,57 +15,57 @@
       "info": "t½=7d | SC — not gastric-modulated\nSource of GLP-1 gastric delay"
     },
     {
-      "id": "apap",
-      "name": "Acetaminophen 500mg",
-      "color": "#7b68ee",
-      "on": true,
-      "time": "07:00",
-      "freq": "daily",
-      "route": "oral",
-      "halfLifeAbsH": 0.5,
-      "halfLifeElimH": 2.5,
-      "info": "t½=2-3h | Classic gastric-emptying probe\n⚠ Tmax delayed by GLP-1 (see study)"
-    },
-    {
-      "id": "addxr",
-      "name": "Amphetamine ER 10mg",
+      "id": "caffeine",
+      "name": "Caffeine 200mg",
       "color": "#00d4aa",
       "on": true,
       "time": "07:00",
       "freq": "daily",
       "route": "oral",
-      "bimodal": true,
-      "halfLifeAbs1H": 0.8,
-      "halfLifeElim1H": 10,
-      "halfLifeAbs2H": 1.2,
-      "halfLifeElim2H": 10,
-      "delay2": 4,
-      "ratio": [0.5, 0.5],
-      "info": "Bimodal ER: two bead populations\nka stretched → peaks blur"
+      "halfLifeAbsH": 0.4,
+      "halfLifeElimH": 5,
+      "info": "t½=5h | Rapid absorption, moderate duration\nClassic bell-shaped PK curve"
     },
     {
-      "id": "lis",
-      "name": "Lisinopril 10mg",
+      "id": "ibuprofen",
+      "name": "Ibuprofen 400mg",
+      "color": "#7b68ee",
+      "on": true,
+      "time": "08:00",
+      "freq": "daily",
+      "route": "oral",
+      "halfLifeAbsH": 0.5,
+      "halfLifeElimH": 2,
+      "info": "t½=2h | Fast in, fast out\nShows rapid cycling with short half-life"
+    },
+    {
+      "id": "sudafed",
+      "name": "Pseudoephedrine ER 120mg",
       "color": "#ff4757",
       "on": true,
       "time": "07:00",
       "freq": "daily",
       "route": "oral",
-      "halfLifeAbsH": 1.5,
-      "halfLifeElimH": 12,
-      "info": "t½=12h | ACE inhibitor, common BP med"
+      "bimodal": true,
+      "halfLifeAbs1H": 0.6,
+      "halfLifeElim1H": 6,
+      "halfLifeAbs2H": 1.0,
+      "halfLifeElim2H": 6,
+      "delay2": 5,
+      "ratio": [0.5, 0.5],
+      "info": "Bimodal ER: two release phases\nDemonstrates dual-peak extended release"
     },
     {
-      "id": "vitc",
-      "name": "Vitamin C 500mg",
-      "color": "#ffd32a",
-      "on": true,
-      "time": "07:00",
+      "id": "melatonin",
+      "name": "Melatonin 5mg",
+      "color": "#0abde3",
+      "on": false,
+      "time": "21:00",
       "freq": "daily",
       "route": "oral",
-      "halfLifeAbsH": 0.5,
-      "halfLifeElimH": 8,
-      "info": "t½=8h | Water-soluble, acid-stable"
+      "halfLifeAbsH": 0.3,
+      "halfLifeElimH": 0.75,
+      "info": "t½=45min | Ultra-short half-life\nClears rapidly — timing is everything"
     },
     {
       "id": "bet",
@@ -90,10 +90,10 @@
       "halfLifeElimH": 8,
       "acidBen": true,
       "acidBoost": 0.30,
-      "info": "Tmax=4h | ✓ Hyper-absorbs in acid (try with betaine on)"
+      "info": "Tmax=4h | Hyper-absorbs in acid (try with betaine on)"
     },
     {
-      "id": "vd",
+      "id": "vitd",
       "name": "Vitamin D3 5000IU",
       "color": "#a29bfe",
       "on": true,
@@ -103,7 +103,7 @@
       "halfLifeAbsH": 6,
       "halfLifeElimH": 480,
       "ssFloor": 0.95,
-      "info": "25(OH)D t½=20d | Immune to daily GI variation"
+      "info": "25(OH)D t½=20d | Immune to daily GI variation\nDemonstrates steady-state plateau"
     }
   ]
 }
